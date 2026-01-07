@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: var(--foreground);
+  background-color: var(--background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: hsl(var(--primary));
+  text-decoration: none;
+}
+a:hover {
+  color: hsl(var(--primary) / 0.8);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@layer base {
+  :root {
+    /* New Dark Mode Palette (inspired by image) */
+    --background: 250 15% 10%; /* Deep dark purple-blue for body background */
+    --foreground: 0 0% 95%; /* Bright text for contrast */
+    --card: 250 15% 15%; /* Slightly lighter dark purple-blue for cards to stand out */
+    --card-foreground: 0 0% 95%; /* Bright text */
+    --popover: 250 15% 15%; /* Slightly lighter dark purple-blue for popovers */
+    --popover-foreground: 0 0% 95%; /* Bright text */
+    --primary: 210 70% 60%; /* Vibrant Blue for accents */
+    --primary-foreground: 0 0% 100%; /* White */
+    --secondary: 250 15% 20%; /* Darker secondary for subtle elements */
+    --secondary-foreground: 0 0% 90%; /* Light text */
+    --muted: 250 15% 22%; /* Dark muted */
+    --muted-foreground: 0 0% 70%; /* Medium gray for descriptions */
+    --accent: 250 15% 25%; /* Darker accent */
+    --accent-foreground: 0 0% 90%; /* Light text */
+    --destructive: 0 62.8% 30.6%; /* Dark red */
+    --destructive-foreground: 0 0% 98%; /* White */
+    --border: 250 15% 25%; /* Darker border to match new card background */
+    --input: 250 15% 20%; /* Darker input background */
+    --ring: 210 70% 60%; /* Vibrant Blue for focus ring */
+
+    /* New Aesthetic Colors for Blobs (red, blue, green, purple) - Darker Shades */
+    --color-blob-1: 270 80% 35%; /* Deep Purple (darker) */
+    --color-blob-2: 0 80% 35%;   /* Vibrant Red (darker) */
+    --color-blob-3: 220 70% 40%; /* Standard Blue (darker) */
+    --color-blob-4: 140 70% 35%; /* Leaf Green (darker) */
+    --color-blob-5: 250 60% 40%; /* Blue-Purple (darker) */
+  }
+
+  .light { /* Define light mode variables for consistency, though dark is primary */
+    --background: 0 0% 100% / 1; /* White background */
+    --foreground: 0 0% 10%; /* Near black for text */
+    --card: 0 0% 97%; /* Slightly off-white for cards to stand out */
+    --card-foreground: 0 0% 10%; /* Near black */
+    --popover: 0 0% 97%; /* Slightly off-white for popovers */
+    --popover-foreground: 0 0% 10%; /* Near black */
+    --primary: 210 70% 50%; /* Apple Blue */
+    --primary-foreground: 0 0% 100%; /* White */
+    --secondary: 0 0% 95%; /* Apple Light Gray */
+    --secondary-foreground: 0 0% 10%; /* Near black */
+    --muted: 0 0% 90%; /* Slightly darker light gray */
+    --muted-foreground: 0 0% 40%; /* Medium gray */
+    --accent: 0 0% 95%; /* Apple Light Gray */
+    --accent-foreground: 0 0% 10%; /* Near black */
+    --destructive: 0 84.2% 60.2%; /* Red */
+    --destructive-foreground: 0 0% 98%; /* White */
+    --border: 0 0% 85%; /* Light border */
+    --input: 0 0% 90%; /* Light input background */
+    --ring: 210 70% 50%; /* Apple Blue for focus ring */
+
+    /* New Aesthetic Colors for Blobs (red, blue, green, purple) - Darker Shades */
+    --color-blob-1: 270 80% 35%; /* Deep Purple (darker) */
+    --color-blob-2: 0 80% 35%;   /* Vibrant Red (darker) */
+    --color-blob-3: 220 70% 40%; /* Standard Blue (darker) */
+    --color-blob-4: 140 70% 35%; /* Leaf Green (darker) */
+    --color-blob-5: 250 60% 40%; /* Blue-Purple (darker) */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Remove default borders and backgrounds for common form elements */
+  input, select, textarea {
+    @apply bg-transparent border-none shadow-none;
+  }
+  /* Specific Shadcn components that might retain styles */
+  .shadcn-input, .shadcn-select-trigger, .shadcn-select-content, .shadcn-popover-content, .shadcn-dialog-content {
+    @apply bg-transparent border-none shadow-none;
+  }
+
+  /* Aggressive overrides for all elements to remove borders and shadows */
+  *:not(img) { /* Exclude images from this universal border/shadow removal */
+    /* border-width: 0 !important; */ /* Re-enabled borders for cards, inputs, etc. */
+    /* box-shadow: none !important; */ /* Re-enabled shadows for cards, inputs, etc. */
+  }
+
+  /* Ensure backgrounds are transparent where appropriate, especially for UI components */
+  .bg-background, .bg-card, .bg-popover, .bg-secondary, .bg-muted, .bg-accent {
+    /* background-color: hsl(var(--background)) !important; */ /* Let tailwind handle this */
+  }
+  .bg-transparent {
+    background-color: transparent !important;
+  }
+
+  /* Force Shadcn UI components to be transparent and borderless */
+  /* These are now handled by the component's default styling or specific overrides below */
+  /* .dialog-content, .popover-content, .select-content, .select-trigger, .input, .calendar {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  } */
+  /* Specific overrides for Radix UI elements used by Shadcn */
+  [data-radix-popper-content-wrapper] {
+    /* background-color: transparent !important; */
+    /* border: none !important; */
+    /* box-shadow: none !important; */
+  }
+  .rdp { /* React Day Picker (used by Calendar) */
+    background-color: hsl(var(--popover)) !important; /* Use popover background */
+    border-width: 1px !important;
+    border-color: hsl(var(--border)) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  }
+  .rdp-caption, .rdp-head, .rdp-row, .rdp-cell {
+    background-color: transparent !important;
+  }
+
+  /* --- NEW: Specific overrides to ensure Select components are NOT transparent --- */
+  /* Re-apply background and border for select trigger */
+  .select-trigger {
+    background-color: hsl(var(--input)) !important; /* Use input background for trigger */
+    border-width: 1px !important; /* Re-add border */
+    border-color: hsl(var(--border)) !important; /* Use border color */
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important; /* Re-add subtle shadow */
+  }
+
+  /* Re-apply background and border for select content (the dropdown list itself) */
+  .select-content {
+    background-color: hsl(var(--popover)) !important; /* Use popover background for content */
+    border-width: 1px !important; /* Re-add border */
+    border-color: hsl(var(--border)) !important; /* Use border color */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important; /* Re-add shadow */
+  }
+
+  /* Ensure popover content (used by calendar) also has a solid background */
+  .popover-content {
+    background-color: hsl(var(--popover)) !important;
+    border-width: 1px !important;
+    border-color: hsl(var(--border)) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  }
+
+  /* Ensure dialog content also has a solid background */
+  .dialog-content {
+    background-color: hsl(var(--background)) !important; /* Use background for dialogs */
+    border-width: 1px !important;
+    border-color: hsl(var(--border)) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  }
+
+  /* Re-enable input styling */
+  .input {
+    background-color: hsl(var(--input)) !important;
+    border-width: 1px !important;
+    border-color: hsl(var(--border)) !important;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+  }
+}
+
+/* Custom button styles for primary actions */
+.btn-primary-apple {
+  @apply bg-primary text-white hover:bg-primary/90 transition-colors duration-200;
+}
+
+/* Custom button styles for secondary actions */
+.btn-secondary-apple {
+  @apply bg-secondary text-foreground hover:bg-secondary/80 transition-colors duration-200;
+}
+
+/* Hero section background gradient - REMOVED */
+.hero-gradient {
+  /* background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.7) 100%); */
+}
+
+.dark .hero-gradient {
+  /* background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.5) 100%); */
+}
+
+/* Additional styles for a more refined look */
+.section-heading {
+  @apply text-4xl md:text-5xl font-bold text-foreground mb-8 text-center;
+}
+
+.section-description {
+  @apply text-xl md:text-2xl font-bold text-foreground leading-relaxed max-w-3xl mx-auto mb-12 text-center;
+}
+
+.feature-card {
+  @apply flex flex-col items-center text-center p-8 rounded-xl shadow-none transition-all duration-300 hover:shadow-none bg-transparent border-none;
+}
+
+.feature-icon {
+  @apply h-16 w-16 text-primary mb-6;
+}
+
+.feature-title {
+  @apply text-2xl font-semibold text-foreground mb-3;
+}
+
+.feature-description {
+  @apply text-base font-bold text-foreground;
+}
+
+.dashboard-section-title {
+  @apply text-3xl font-bold text-primary mb-6;
+}
+
+.dashboard-section-description {
+  @apply text-muted-foreground mb-6;
+}
+
+.dashboard-card {
+  @apply card-style p-6;
+}
+
+.dashboard-list-item {
+  @apply flex flex-col md:flex-row justify-between items-start md:items-center p-4 bg-transparent rounded-none border-none transition-all duration-200 hover:shadow-none;
+}
+
+.dashboard-list-item-content {
+  @apply flex-grow;
+}
+
+.dashboard-list-item-actions {
+  @apply flex space-x-2 mt-3 md:mt-0;
+}
+
+/* Card Styles - Now Solid/Opaque */
+@layer components {
+  .card-style {
+    background-color: hsl(var(--card)) !important; /* Use card background */
+    border-width: 1px !important; /* Re-add border */
+    border-color: hsl(var(--border)) !important; /* Use border color */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important; /* Re-add shadow */
+    @apply text-card-foreground rounded-xl; /* Re-add rounded corners */
+  }
+
+  .light .card-style { /* Apply light mode styles */
+    background-color: hsl(var(--card)) !important;
+    border-width: 1px !important;
+    border-color: hsl(var(--border)) !important;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) !important;
+  }
+
+  /* Hero content style for better text visibility on dynamic background */
+  .hero-content-glass {
+    background-color: transparent !important; /* Force transparent */
+    border: none !important; /* Force no border */
+    @apply rounded-none p-8 shadow-none; /* Removed rounded corners and shadow */
+  }
+  .light .hero-content-glass {
+    background-color: transparent !important;
+    border: none !important;
+  }
+
+  .dashboard-list-item-no-border {
+    @apply p-4 bg-transparent rounded-none border-none shadow-none;
+  }
+}

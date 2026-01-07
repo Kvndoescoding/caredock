@@ -1,0 +1,107 @@
+/* General Styles */
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-background text-foreground;
+}
+
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header & Footer */
+header, footer {
+  /* Updated to blend more with the background, using a slight opacity and blur */
+  @apply bg-background border-none; /* Removed border-border */
+}
+
+/* Landing Page Hero Section */
+.hero-gradient {
+  /* Removed background-image and background-color to allow MovingBackground to be visible */
+  @apply relative overflow-hidden;
+}
+
+.hero-gradient::before {
+  /* Removed the conflicting SVG pattern div and gradient overlay */
+  content: none;
+}
+
+.hero-gradient .max-w-5xl {
+  position: relative;
+  z-index: 10; /* Ensure text and buttons are above the background and overlay */
+}
+
+/* Hero content style for better text visibility on dynamic background */
+/* This is now defined in index.css @layer components */
+
+/* Buttons */
+.btn-primary-apple {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-colors duration-200 ease-in-out;
+}
+
+.btn-secondary-apple {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-colors duration-200 ease-in-out;
+}
+
+/* Card Styles - Now Solid/Opaque */
+/* Moved card-style definition to index.css within @layer components */
+
+/* Dashboard Specific Styles */
+.dashboard-card {
+  @apply card-style p-6;
+}
+
+.dashboard-section-title {
+  @apply text-2xl font-semibold text-primary mb-2;
+}
+
+.dashboard-section-description {
+  @apply text-muted-foreground mb-4;
+}
+
+.dashboard-list-item {
+  @apply flex items-center justify-between p-4 bg-transparent rounded-none border-none; /* Removed bg-muted/10, rounded-lg, border, border-border */
+}
+
+.dashboard-list-item-content {
+  @apply flex-grow;
+}
+
+.dashboard-list-item-actions {
+  @apply flex space-x-2 ml-4;
+}
+
+/* Section Headings for Landing Page */
+.section-heading {
+  @apply text-4xl font-bold text-center text-foreground mb-6;
+}
+
+.section-description {
+  @apply text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-12;
+}
+
+.feature-card {
+  @apply p-6 text-center card-style flex flex-col items-center;
+}
+
+.feature-icon {
+  @apply h-12 w-12 text-primary mb-4;
+}
+
+.feature-title {
+  @apply text-xl font-semibold text-foreground mb-2;
+}
+
+.feature-description {
+  @apply text-muted-foreground;
+}
+
+/* Custom Apple-like Green for success */
+.text-apple-green {
+  color: #34C759; /* A common green used in Apple UI */
+}
+
+.bg-apple-green {
+  background-color: #34C759;
+}

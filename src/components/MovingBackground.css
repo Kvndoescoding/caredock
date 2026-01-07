@@ -1,0 +1,128 @@
+.moving-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -10; /* Ensure it's behind content */
+  pointer-events: none;
+  /* Base background color, will be animated to shift between single colors */
+  background-color: hsl(var(--color-blob-1)); /* Start with one color */
+  animation: backgroundShift 60s infinite alternate ease-in-out; /* Slow, transitioning background color shift */
+}
+
+/* Blob shapes and animations */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.6; /* Slightly reduced opacity for a softer glow */
+  filter: blur(60px); /* Increased blur for a softer, more ethereal glowing effect */
+  animation: blobMovement 25s infinite alternate ease-in-out,
+             blobScale 20s infinite ease-in-out;
+}
+
+.blob-1 {
+  background: hsl(var(--color-blob-1));
+  width: 500px; /* Larger */
+  height: 500px; /* Larger */
+  top: 5%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  background: hsl(var(--color-blob-2));
+  width: 600px; /* Larger */
+  height: 600px; /* Larger */
+  top: 65%;
+  left: 75%;
+  animation-delay: 7s; /* Adjusted delay */
+}
+
+.blob-3 {
+  background: hsl(var(--color-blob-3));
+  width: 450px; /* Larger */
+  height: 450px; /* Larger */
+  top: 25%;
+  left: 35%;
+  animation-delay: 14s; /* Adjusted delay */
+}
+
+.blob-4 {
+  background: hsl(var(--color-blob-4));
+  width: 550px; /* Larger */
+  height: 550px; /* Larger */
+  top: 85%;
+  left: 10%;
+  animation-delay: 21s; /* Adjusted delay */
+}
+
+.blob-5 {
+  background: hsl(var(--color-blob-5));
+  width: 700px; /* Larger */
+  height: 700px; /* Larger */
+  top: -15%;
+  left: 85%;
+  animation-delay: 28s; /* Adjusted delay */
+}
+
+/* Keyframes for blob movement */
+@keyframes blobMovement {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(25vw, 15vh) rotate(60deg);
+  }
+  40% {
+    transform: translate(-20vw, 25vh) rotate(120deg);
+  }
+  60% {
+    transform: translate(15vw, -15vh) rotate(180deg);
+  }
+  80% {
+    transform: translate(-10vw, -20vh) rotate(240deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(300deg);
+  }
+}
+
+/* Keyframes for blob scaling */
+@keyframes blobScale {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.15); /* Slightly more pronounced scale */
+  }
+  80% {
+    transform: scale(0.95); /* Subtle shrink */
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Keyframes for overall background color shift (single color at a time) */
+@keyframes backgroundShift {
+  0% {
+    background-color: hsl(var(--color-blob-1));
+  }
+  20% {
+    background-color: hsl(var(--color-blob-2));
+  }
+  40% {
+    background-color: hsl(var(--color-blob-3));
+  }
+  60% {
+    background-color: hsl(var(--color-blob-4));
+  }
+  80% {
+    background-color: hsl(var(--color-blob-5));
+  }
+  100% {
+    background-color: hsl(var(--color-blob-1)); /* Loop back to the first color */
+  }
+}
